@@ -1,0 +1,44 @@
+.panel {
+	margin: 10px 12px;
+	border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	padding-top: 12px;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.45;
+}
+.panel summary {
+	cursor: pointer;
+	font-weight: 550;
+	opacity: 0.8;
+}
+.provider {
+	display: grid;
+	gap: 5px;
+	margin-top: 12px;
+}
+.provider strong {
+	font-weight: 550;
+	overflow-wrap: anywhere;
+}
+.window {
+	display: grid;
+	grid-template-columns: 44px 1fr 38px;
+	align-items: center;
+	gap: 7px;
+}
+.window span:last-child {
+	text-align: right;
+}
+.track {
+	border-radius: 4px;
+	overflow: hidden;
+	background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.track div {
+	height: 5px;
+	border-radius: 4px;
+}
+.credits {
+	display: flex;
+	justify-content: space-between;
+}

@@ -1,0 +1,6 @@
+{
+	"name": "km.provider-status",
+	"version": "0.1.0",
+	"title": "Provider status",
+	"description": "Show subscription limits and available credits in the coding sidebar."
+}
