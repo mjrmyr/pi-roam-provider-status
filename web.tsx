@@ -12,7 +12,7 @@ export default defineFacet((_host, self) => {
 	]);
 });
 
-const heightSlot = plugin("km.provider-status").pageSlot<number>("height", {
+const heightSlot = plugin("mjrmyr.provider-status").pageSlot<number>("height", {
 	initial: 218,
 	stored: { version: 1, schema: num({ min: 0 }) },
 });
