@@ -77,6 +77,12 @@
 	text-align: right;
 	white-space: nowrap;
 }
+.windowStatus [data-pace="ahead"] {
+	color: var(--semantic-color-text-negative);
+}
+.windowStatus [data-pace="behind"] {
+	color: var(--semantic-color-text-positive);
+}
 .track {
 	border-radius: 4px;
 	overflow: hidden;

@@ -152,7 +152,12 @@ function Provider({ row }: { row: Usage }) {
 					</div>
 					<span className={styles.windowStatus}>
 						{remaining > 0 && remaining < 1 ? "<1" : Math.round(remaining)}%
-						{pace && <span title={paceLabels[pace].description}> · {paceLabels[pace].label}</span>}
+						{pace && (
+							<span data-pace={pace} title={paceLabels[pace].description}>
+								{" · "}
+								{paceLabels[pace].label}
+							</span>
+						)}
 					</span>
 				</div>
 			))}
