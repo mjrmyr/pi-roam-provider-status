@@ -15,7 +15,9 @@ import { statusPlugin } from "./plugin.ts";
 
 const Usage = obj({
 	name: str(),
-	windows: arr(obj({ label: str(), remaining: num(), pace: opt(oneOf("ahead", "on", "behind")) })),
+	windows: arr(
+		obj({ label: str(), remaining: num(), pace: opt(oneOf("ahead", "on", "behind")), resetAtMs: opt(num()) }),
+	),
 	credits: opt(num()),
 	overflow: opt(bool()),
 	notice: opt(str()),

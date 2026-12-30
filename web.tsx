@@ -13,7 +13,7 @@ export default defineFacet((_host, self) => {
 });
 
 const heightSlot = plugin("mjrmyr.provider-status").pageSlot<number>("height", {
-	initial: 218,
+	initial: 252,
 	stored: { version: 1, schema: num({ min: 0 }) },
 });
 
@@ -140,11 +140,18 @@ const paceLabels = {
 	behind: { label: "Behind", description: "Using allowance slower than an even pace" },
 };
 
+const resetTimeFormat = new Intl.DateTimeFormat(undefined, {
+	month: "short",
+	day: "numeric",
+	hour: "numeric",
+	minute: "2-digit",
+});
+
 function Provider({ row }: { row: Usage }) {
 	return (
 		<div className={styles.provider}>
 			<strong>{row.name}</strong>
-			{row.windows.map(({ label, remaining, pace }) => (
+			{row.windows.map(({ label, remaining, pace, resetAtMs }) => (
 				<div key={label} className={styles.window}>
 					<span>{label}</span>
 					<div className={styles.track}>
@@ -159,6 +166,11 @@ function Provider({ row }: { row: Usage }) {
 							</span>
 						)}
 					</span>
+					{resetAtMs !== undefined && (
+						<time className={styles.resetTime} dateTime={new Date(resetAtMs).toISOString()}>
+							Resets {resetTimeFormat.format(resetAtMs)}
+						</time>
+					)}
 				</div>
 			))}
 			{row.credits !== undefined ? (

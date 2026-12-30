@@ -2,16 +2,26 @@ import assert from "node:assert/strict";
 import { it } from "node:test";
 import { codexUsage, radiusUsage } from "../usage.ts";
 
-it("compares usage with time elapsed in each Codex window", () => {
+it("reports pace and the reset time for each Codex window", () => {
 	const status = codexUsage("Codex", {
 		rate_limit: {
-			primary_window: { used_percent: 26, limit_window_seconds: 18000, reset_after_seconds: 16200 },
-			secondary_window: { used_percent: 6, limit_window_seconds: 604800, reset_after_seconds: 302400 },
+			primary_window: {
+				used_percent: 26,
+				limit_window_seconds: 18000,
+				reset_after_seconds: 16200,
+				reset_at: 1784151000,
+			},
+			secondary_window: {
+				used_percent: 6,
+				limit_window_seconds: 604800,
+				reset_after_seconds: 302400,
+				reset_at: 1784437200,
+			},
 		},
 	});
 	assert.deepEqual(status.windows, [
-		{ label: "5h", remaining: 74, pace: "ahead" },
-		{ label: "Weekly", remaining: 94, pace: "behind" },
+		{ label: "5h", remaining: 74, pace: "ahead", resetAtMs: 1784151000000 },
+		{ label: "Weekly", remaining: 94, pace: "behind", resetAtMs: 1784437200000 },
 	]);
 });
 
@@ -32,7 +42,7 @@ it("keeps the signed-in seat separate from available organization credit", () =>
 	);
 	assert.deepEqual(status, {
 		name: "Radius",
-		windows: [{ label: "Plan", remaining: 50, pace: "on" }],
+		windows: [{ label: "Plan", remaining: 50, pace: "on", resetAtMs: Date.parse("2026-07-31T00:00:00Z") }],
 		credits: 3,
 		overflow: false,
 	});
@@ -55,7 +65,7 @@ it("keeps Codex remaining usage when reset timing is missing or out of range", (
 	const status = codexUsage("Codex", {
 		rate_limit: {
 			primary_window: { used_percent: 26, limit_window_seconds: 18000 },
-			secondary_window: { used_percent: 6, limit_window_seconds: 604800, reset_after_seconds: 604801 },
+			secondary_window: { used_percent: 6, limit_window_seconds: 604800, reset_after_seconds: 604801, reset_at: 0 },
 		},
 	});
 	assert.deepEqual(status.windows, [
@@ -64,7 +74,7 @@ it("keeps Codex remaining usage when reset timing is missing or out of range", (
 	]);
 });
 
-it("omits Radius pace once the reported billing period ends", () => {
+it("omits Radius pace and reset time once the reported billing period ends", () => {
 	const status = radiusUsage(
 		"Radius",
 		"mine",
