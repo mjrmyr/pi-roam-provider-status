@@ -134,17 +134,26 @@ function Limits({ root }: { root: WorkspaceId }) {
 	);
 }
 
+const paceLabels = {
+	ahead: { label: "Ahead", description: "Using allowance faster than an even pace" },
+	on: { label: "On pace", description: "Using allowance at about an even pace" },
+	behind: { label: "Behind", description: "Using allowance slower than an even pace" },
+};
+
 function Provider({ row }: { row: Usage }) {
 	return (
 		<div className={styles.provider}>
 			<strong>{row.name}</strong>
-			{row.windows.map(({ label, remaining }) => (
+			{row.windows.map(({ label, remaining, pace }) => (
 				<div key={label} className={styles.window}>
 					<span>{label}</span>
 					<div className={styles.track}>
 						<div style={{ width: `${remaining}%`, backgroundColor: remaining < 10 ? "#df8957" : "#4ba88d" }} />
 					</div>
-					<span>{remaining > 0 && remaining < 1 ? "<1" : Math.round(remaining)}%</span>
+					<span className={styles.windowStatus}>
+						{remaining > 0 && remaining < 1 ? "<1" : Math.round(remaining)}%
+						{pace && <span title={paceLabels[pace].description}> · {paceLabels[pace].label}</span>}
+					</span>
 				</div>
 			))}
 			{row.credits !== undefined ? (

@@ -63,7 +63,7 @@ async function readRadius(name: string, access: RadiusAccessValue | undefined, c
 	const [membership, balance] = await Promise.all(
 		["membership", "balance"].map((endpoint) => readUsage(`${billing}/${endpoint}`, token).catch(() => undefined)),
 	);
-	return radiusUsage(name, access.principal, membership, balance);
+	return radiusUsage(name, access.principal, membership, balance, Date.now());
 }
 
 async function readCodex(name: string, token: string | undefined): Promise<Usage> {
